@@ -5,7 +5,7 @@
 set -e
 
 echo "================================"
-echo "  TTS Audiobook — Setup"
+echo "  Local TTS for Mac — Setup"
 echo "================================"
 echo
 
@@ -55,11 +55,11 @@ echo "  Activate the environment:"
 echo "    source venv/bin/activate"
 echo
 echo "  Quick test:"
-echo "    python audiobook.py sample_book.txt"
+echo "    python tts_generate.py sample.txt"
 echo
 echo "  List voices:"
-echo "    python audiobook.py --list-voices"
+echo "    python tts_generate.py --list-voices"
 echo
 echo "  Batch process a folder:"
-echo "    python batch.py /path/to/chapters/"
+echo "    python batch.py /path/to/text-files/"
 echo

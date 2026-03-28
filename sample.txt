@@ -1,0 +1,7 @@
+Welcome to Local TTS for Mac.
+
+This is a sample text file to test the text-to-speech system. You can replace this with any text you want to convert to audio.
+
+The system supports multiple voices and speeds. Try different combinations to find what sounds best for your content. American and British English voices are available in both male and female options.
+
+To get started, simply run the generate command with this file as input. The audio will be saved to the output directory as a WAV file, ready to play.
