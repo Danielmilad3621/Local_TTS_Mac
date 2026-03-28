@@ -1,0 +1,6 @@
+kokoro>=0.9.4
+TTS>=0.22.0
+numpy>=1.26.0
+soundfile>=0.13.0
+torch>=2.0.0
+torchaudio>=2.0.0
