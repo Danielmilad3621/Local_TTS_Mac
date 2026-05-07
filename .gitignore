@@ -6,6 +6,9 @@ env/
 # Output audio files
 output/
 
+# Local input files (personal text drafts)
+input/
+
 # Python
 __pycache__/
 *.pyc

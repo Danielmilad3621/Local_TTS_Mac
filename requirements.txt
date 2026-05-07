@@ -4,3 +4,4 @@ numpy>=1.26.0
 soundfile>=0.13.0
 torch>=2.0.0
 torchaudio>=2.0.0
+mcp>=1.0.0

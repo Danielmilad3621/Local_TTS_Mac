@@ -17,6 +17,8 @@ chmod +x setup.sh
 source venv/bin/activate
 ```
 
+> **Note:** The setup script creates a fresh `venv/` and installs everything from `requirements.txt`. The `venv/` and `output/` folders are not tracked in git, so each machine builds its own.
+
 ## Usage
 
 ### Generate audio from a text file
@@ -42,6 +44,30 @@ python test_tts.py          # Quick Coqui TTS test
 python test_xtts.py         # XTTS v2 test (voice cloning capable)
 ```
 
+### MCP server (for Claude Code / Claude Desktop)
+
+`mcp_server.py` exposes the TTS engine as MCP tools so Claude can generate audio directly. It provides three tools: `list_voices`, `tts_from_text`, and `tts_from_file`.
+
+Run it from the project directory:
+
+```bash
+source venv/bin/activate
+python mcp_server.py
+```
+
+To register it with Claude Desktop, add this to your `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "tts": {
+      "command": "/absolute/path/to/Local_TTS_Mac/venv/bin/python",
+      "args": ["/absolute/path/to/Local_TTS_Mac/mcp_server.py"]
+    }
+  }
+}
+```
+
 ## Voices
 
 | Prefix | Style |
@@ -62,11 +88,15 @@ Popular picks: `af_heart`, `bf_emma`, `am_adam`, `bm_george`
 ## Project Structure
 
 ```
-tts_generate.py   # Main tool — text file to audio
-batch.py          # Batch process a folder of .txt files
-test_tts.py       # Quick Coqui TTS test
-test_xtts.py      # XTTS v2 voice cloning test
-sample.txt        # Sample input for testing
-setup.sh          # One-command setup for new machines
-requirements.txt  # Python dependencies
+tts_core.py             # Pure library — text-splitting + audio generation (no I/O side effects)
+tts_generate.py         # CLI wrapper — text file to audio
+batch.py                # Batch process a folder of .txt files
+mcp_server.py           # MCP server — exposes TTS as tools for Claude Code/Desktop
+batch_48_laws.py        # Reference script (hardcoded paths, edit before use)
+batch_atomic_habits.py  # Reference script (hardcoded paths, edit before use)
+test_tts.py             # Quick Coqui TTS test
+test_xtts.py            # XTTS v2 voice cloning test
+sample.txt              # Sample input for testing
+setup.sh                # One-command setup for new machines
+requirements.txt        # Python dependencies (kokoro, TTS, torch, mcp, ...)
 ```
