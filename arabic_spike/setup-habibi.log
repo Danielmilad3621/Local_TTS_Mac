@@ -1,0 +1,30 @@
+[habibi] start Wed Jun 17 22:52:34 IST 2026
+Using CPython 3.11.14
+Creating virtual environment at: venv-habibi
+Activate with: source venv-habibi/bin/activate
+[habibi] installing habibi-tts ...
+ + torchdiffeq==0.2.5
+ + tqdm==4.68.3
+ + transformers==5.12.1
+ + transformers-stream-generator==0.0.5
+ + typer==0.25.1
+ + typing-extensions==4.15.0
+ + typing-inspection==0.4.2
+ + unidecode==1.4.0
+ + urllib3==2.7.0
+ + uvicorn==0.49.0
+ + vocos==0.1.0
+ + wandb==0.27.2
+ + x-transformers==2.21.6
+ + xxhash==3.7.0
+ + yarl==1.24.2
+[habibi] import + locate CLI/assets ...
+import fail: TypeError expected str, bytes or os.PathLike object, not NoneType
+[habibi] CLI entry points:
+f5-tts_finetune-cli
+f5-tts_finetune-gradio
+f5-tts_infer-cli
+f5-tts_infer-gradio
+habibi-tts_infer-cli
+habibi-tts_infer-gradio
+[habibi] DONE Wed Jun 17 22:52:49 IST 2026

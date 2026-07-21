@@ -10,14 +10,18 @@ echo "================================"
 echo
 
 # Check Python
-if ! command -v python3 &>/dev/null; then
+if command -v python3.11 &>/dev/null; then
+    PY_BIN=python3.11
+elif command -v python3 &>/dev/null; then
+    PY_BIN=python3
+else
     echo "Python 3 not found. Install it with:"
     echo "  brew install python@3.11"
     exit 1
 fi
 
-PY_VERSION=$(python3 -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')")
-echo "Python version: $PY_VERSION"
+PY_VERSION=$($PY_BIN -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')")
+echo "Python version: $PY_VERSION (using $PY_BIN)"
 
 # Check ffmpeg (optional, for mp3 conversion)
 if command -v ffmpeg &>/dev/null; then
@@ -32,7 +36,7 @@ echo
 # Create virtual environment
 if [ ! -d "venv" ]; then
     echo "Creating virtual environment..."
-    python3 -m venv venv
+    $PY_BIN -m venv venv
 else
     echo "Virtual environment already exists."
 fi

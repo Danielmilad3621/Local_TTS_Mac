@@ -1,0 +1,3 @@
+Today I want to focus on three things. First, finish the flight finder route engine refactor; the Cairo to Dublin search is still mid-cutover, and I need to push step two before the weekend. Second, prepare the Arabic text-to-speech spike, so I can listen to my planning notes in my own language instead of translating in my head. Third, keep my weight plan on track: the goal is eighty kilograms in four months, so I should train at least four times this week.
+
+If I get through all of that, I will start drafting the next milestone for the Obsidian dashboard project. The most important thing is to stop switching between tasks and to give each one a clear block of time.

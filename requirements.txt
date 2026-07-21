@@ -1,7 +1,23 @@
+# Core synthesis
 kokoro>=0.9.4
-TTS>=0.22.0
-numpy>=1.26.0
+numpy>=1.26.0,<2.0          # torch/kokoro stack is on 1.26.x; pin <2 to avoid ABI breaks
 soundfile>=0.13.0
+scipy>=1.10                 # resampling for non-24kHz models (Dia/CSM)
 torch>=2.0.0
 torchaudio>=2.0.0
 mcp>=1.0.0
+
+# Progress UI (cross-platform)
+rich>=13.0.0
+
+# MLX fast path — Apple Silicon only (auto-detected at runtime; safe to skip elsewhere)
+# 0.4.4 ships the Chatterbox + Qwen3 model classes used by backends/chatterbox.py.
+mlx>=0.18 ; platform_machine == "arm64" and sys_platform == "darwin"
+mlx-audio>=0.4.4 ; platform_machine == "arm64" and sys_platform == "darwin"
+
+# Optional macOS notifications with click-to-reveal (else falls back to osascript).
+# Or: brew install terminal-notifier
+pync>=2.0.3 ; sys_platform == "darwin"
+
+# Optional — Coqui TTS, used only by the test_*.py scripts (heavy; remove if unused)
+TTS>=0.22.0

@@ -1,0 +1,31 @@
+[habibi-run] start Wed Jun 17 22:56:43 IST 2026 device=mps
+/Users/daniel.salib/Desktop/Dev/ai-generative/Local_TTS_Mac/arabic_spike/venv-habibi/lib/python3.11/site-packages/torchaudio/_backend/utils.py:213: UserWarning: In 2.9, this function's implementation will be changed to use torchaudio.load_with_torchcodec` under the hood. Some parameters like ``normalize``, ``format``, ``buffer_size``, and ``backend`` will be ignored. We recommend that you port your code to rely directly on TorchCodec's decoder instead: https://docs.pytorch.org/torchcodec/stable/generated/torchcodec.decoders.AudioDecoder.html#torchcodec.decoders.AudioDecoder.
+  warnings.warn(
+Using [Specialized] model to generated [EGY] dialectal text...
+
+vocab :  /Users/daniel.salib/.cache/huggingface/hub/models--SWivid--Habibi-TTS/snapshots/3ad11a152851245c002156526c5e1d0b12f2b9d5/Specialized/EGY/vocab.txt
+token :  custom
+model :  /Users/daniel.salib/.cache/huggingface/hub/models--SWivid--Habibi-TTS/snapshots/3ad11a152851245c002156526c5e1d0b12f2b9d5/Specialized/EGY/model_100000.safetensors 
+
+Download Vocos from huggingface charactr/vocos-mel-24khz
+Voice: main
+ref_audio  ref_salma.wav
+Converting audio...
+Using custom reference text...
+
+ref_text   النهارده حابب أركز على كام حاجة مهمة في الخطة بتاعتي. 
+ref_audio_ /var/folders/66/z907nf7j43196pzqtttbrkpr0000gp/T/tmpdyobll6v.wav 
+
+
+No voice tag found, using main.
+Voice: main
+gen_text 0 اليوم أركز على ثلاثة أشياء. الأول: أكمل تحسين محرك مسار مُستكشف الطيران؛ البحث من القاهرة لدبلن ما زال في منتصف التحول، وعليّ أن أُرسل الخطوة الثانية قبل نهاية الأسبوع. الثاني:
+gen_text 1 أعد تجربة نطق النص بالعربية، حتى أسمع ملاحظاتي التخطيطية بلغتي بس بدل ما أفكر فيها بالعربية. الثالث: أبقى على مسار خسارة الوزن:
+gen_text 2 الهدف هو ثمانون كيلو في أربعة أشهر، فعليّ التدريب على الأقل أربعة مرات في الأسبوع. إذا نجح كل هذا، أبدأ بكتابة الهدف التالِي لمشروع لوحة أوبسديان.
+gen_text 3 أهم شيء هو توقف عن التبديل بين المهام، وتقسيم كل مهمة على فترات واضحة.
+
+
+Generating audio in 4 batches...
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:15<00:45, 15.29s/it] 50%|█████     | 2/4 [00:25<00:24, 12.06s/it] 75%|███████▌  | 3/4 [00:36<00:11, 11.95s/it]100%|██████████| 4/4 [00:43<00:00,  9.89s/it]100%|██████████| 4/4 [00:43<00:00, 10.91s/it]
+../output/arabic_spike/habibi_egy.wav
+[habibi-run] exit=0 Wed Jun 17 22:58:49 IST 2026

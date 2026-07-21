@@ -1,0 +1,47 @@
+<!doctype html><html lang="ar"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arabic TTS — round 2 (clarity)</title>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--panel2:#1c2330;--ink:#e6edf3;--muted:#9aa7b4;--line:#2a313c;--grn:#3fb950;--amb:#d29922;--blu:#58a6ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:30px 20px 80px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:14.5px;margin:0 0 22px}
+.txtbox{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:26px}
+.txtbox h3{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.ar{direction:rtl;text-align:right;font-size:19px;line-height:2;font-family:"Geeza Pro","Damascus",serif}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0;border-left:4px solid var(--accent)}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card h2{font-size:18px;margin:0;letter-spacing:-.01em}
+.kind{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--accent);white-space:nowrap}
+audio{width:100%;margin:12px 0 8px;height:44px}
+.meta{color:var(--muted);font-size:12.5px}
+.note{color:var(--ink);font-size:14px;margin-top:8px;opacity:.92}
+.foot{color:var(--muted);font-size:12.5px;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+</style></head><body><div class="wrap">
+<h1>Arabic TTS — round 2 · clarity</h1>
+<p class="sub">Same Egyptian text, every voice. Top = the clarity bar (free cloud) · below = best offline. Verdict: ElevenLabs-clarity Egyptian isn't possible fully offline — judge how close the on-device option gets.</p>
+<div class="txtbox"><h3>The Egyptian text they all spoke</h3><div class="ar">اليوم أركز على ثلاثة أشياء. الأول: أكمل تحسين محرك مسار مُستكشف الطيران؛ البحث من القاهرة لدبلن ما زال في منتصف التحول، وعليّ أن أُرسل الخطوة الثانية قبل نهاية الأسبوع. الثاني: أعد تجربة نطق النص بالعربية، حتى أسمع ملاحظاتي التخطيطية بلغتي بس بدل ما أفكر فيها بالعربية. الثالث: أبقى على مسار خسارة الوزن: الهدف هو ثمانون كيلو في أربعة أشهر، فعليّ التدريب على الأقل أربعة مرات في الأسبوع.<br><br><br><br>إذا نجح كل هذا، أبدأ بكتابة الهدف التالِي لمشروع لوحة أوبسديان. أهم شيء هو توقف عن التبديل بين المهام، وتقسيم كل مهمة على فترات واضحة.</div></div>
+<div class="card" style="--accent:var(--grn)">
+<div class="top"><h2>Azure ‘Salma’ — native Egyptian (female)</h2><span class="kind">CLOUD · free via Edge-TTS</span></div>
+<audio controls preload="metadata" src="edge_salma.mp3"></audio>
+<div class="meta">53.0s @ 24000 Hz · peak 0.62</div>
+<div class="note">Microsoft's native Cairene voice. Free (no key), near-paid clarity. Sends text to Microsoft — fine for these synthetic notes; your call for real ones. This is the clarity bar to judge against.</div></div>
+<div class="card" style="--accent:var(--grn)">
+<div class="top"><h2>Azure ‘Shakir’ — native Egyptian (male)</h2><span class="kind">CLOUD · free via Edge-TTS</span></div>
+<audio controls preload="metadata" src="edge_shakir.mp3"></audio>
+<div class="meta">47.1s @ 24000 Hz · peak 0.59</div>
+<div class="note">Same as Salma, male voice. Pick whichever timbre you prefer.</div></div>
+<div class="card" style="--accent:var(--blu)">
+<div class="top"><h2>Habibi-TTS (EGY) — best OFFLINE</h2><span class="kind">OFFLINE · 100% on-device</span></div>
+<audio controls preload="metadata" src="habibi_egy.wav"></audio>
+<div class="meta">44.6s @ 24000 Hz · peak 0.78</div>
+<div class="note">Jan-2026 F5 fine-tune, dedicated Egyptian model, no diacritization, runs on your Mac. Cloned the Salma reference timbre. The honest offline ceiling — judge it vs Salma: how close does on-device get?</div></div>
+<div class="card" style="--accent:var(--amb)">
+<div class="top"><h2>EGTTS — your previous ‘best of 3’ (baseline)</h2><span class="kind">OFFLINE · the one you kept</span></div>
+<audio controls preload="metadata" src="egtts_egy.wav"></audio>
+<div class="meta">42.5s @ 24000 Hz · peak 0.64</div>
+<div class="note">Included only so you can hear the improvement vs round 1. Expected to be the weakest here.</div></div>
+<p class="foot">Cloud voices (Salma/Shakir) = Microsoft Edge-TTS, free, native Cairene. Offline (Habibi) = on your M4 Max, nothing leaves the machine. Translation EN→Egyptian by local qwen3. For real private notes, only the offline path keeps data on-device.</p>
+</div></body></html>

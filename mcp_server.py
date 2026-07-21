@@ -16,6 +16,7 @@ from pathlib import Path
 from mcp.server.fastmcp import FastMCP
 
 import tts_core
+from backends import get_backend, is_blend, parse_blend
 
 PROJECT_DIR = Path(__file__).parent.resolve()
 DEFAULT_OUTPUT_DIR = PROJECT_DIR / "output"
@@ -30,23 +31,24 @@ mcp = FastMCP(
     ),
 )
 
-# Cache pipelines by lang_code to avoid reloading the model
-_pipelines = {}
+# Cache backends so the model isn't reloaded on every call.
+_backends = {}
 
 
-def _get_pipeline(voice: str):
-    """Get or create a KPipeline for the given voice's language."""
+def _get_backend(voice: str, backend: str = "auto", model: str | None = None):
+    """Get or create a backend for the given voice's language."""
     lang_code = "a" if voice.startswith("a") else "b"
-    if lang_code not in _pipelines:
-        from kokoro import KPipeline
-        _pipelines[lang_code] = KPipeline(lang_code=lang_code)
-    return _pipelines[lang_code]
+    key = (backend, lang_code, model, is_blend(voice))
+    if key not in _backends:
+        _backends[key] = get_backend(backend, lang_code=lang_code, model=model, voice=voice)
+    return _backends[key]
 
 
 def _validate_voice(voice: str):
-    if voice not in tts_core.VOICES_INFO:
-        valid = ", ".join(sorted(tts_core.VOICES_INFO.keys()))
-        raise ValueError(f"Unknown voice '{voice}'. Valid voices: {valid}")
+    for name, _ in parse_blend(voice):
+        if name not in tts_core.VOICES_INFO:
+            valid = ", ".join(sorted(tts_core.VOICES_INFO.keys()))
+            raise ValueError(f"Unknown voice '{name}'. Valid voices: {valid}")
 
 
 def _validate_speed(speed: float):
@@ -73,6 +75,9 @@ def tts_from_text(
     output_format: str = "wav",
     output_path: str | None = None,
     name: str = "output",
+    backend: str = "auto",
+    model: str | None = None,
+    normalize: bool = False,
 ) -> dict:
     """Convert text to an audio file using Kokoro TTS.
 
@@ -99,15 +104,16 @@ def tts_from_text(
         file_stem = f"{name}_{timestamp}"
         out_dir = str(DEFAULT_OUTPUT_DIR)
 
-    pipe = _get_pipeline(voice)
+    backend_obj = _get_backend(voice, backend=backend, model=model)
     result = tts_core.generate_audio(
-        pipe=pipe,
+        backend=backend_obj,
         text=text,
         voice=voice,
         speed=speed,
         output_dir=out_dir,
         output_format=output_format,
         file_stem=file_stem,
+        post_process=tts_core.PostProcess(normalize=normalize),
     )
 
     return {
@@ -116,6 +122,7 @@ def tts_from_text(
         "duration_seconds": result["total_duration_seconds"],
         "voice": voice,
         "format": output_format,
+        "backend": result["backend"],
     }
 
 
@@ -126,6 +133,9 @@ def tts_from_file(
     speed: float = 0.95,
     output_format: str = "wav",
     output_dir: str | None = None,
+    backend: str = "auto",
+    model: str | None = None,
+    normalize: bool = False,
 ) -> dict:
     """Convert a text file to audio using Kokoro TTS.
 
@@ -156,15 +166,16 @@ def tts_from_file(
     if not output_dir:
         output_dir = str(DEFAULT_OUTPUT_DIR / f"tts_{file_stem}")
 
-    pipe = _get_pipeline(voice)
+    backend_obj = _get_backend(voice, backend=backend, model=model)
     result = tts_core.generate_audio(
-        pipe=pipe,
+        backend=backend_obj,
         text=text,
         voice=voice,
         speed=speed,
         output_dir=output_dir,
         output_format=output_format,
         file_stem=file_stem,
+        post_process=tts_core.PostProcess(normalize=normalize),
     )
 
     return {
@@ -173,6 +184,7 @@ def tts_from_file(
         "output_dir": result["output_dir"],
         "voice": voice,
         "format": output_format,
+        "backend": result["backend"],
     }
 
 
